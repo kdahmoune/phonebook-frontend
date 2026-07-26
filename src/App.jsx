@@ -104,12 +104,11 @@ const App = () => {
           setSuccesMessage(null)
         }, 5000)
         })
-        .catch(() => {
-          setErrorMessage(`${existingPerson.name} has been deleted, update not possible`)
+        .catch(error => {
+          setErrorMessage(`${error.response.data.error}`)
           setTimeout(() => { 
             setErrorMessage(null)
-        }, 5000)
-          setPersons(persons.filter(p => p.id !== existingPerson.id))
+          }, 5000)
         })
       }
       return
@@ -128,6 +127,12 @@ const App = () => {
       setTimeout(() => {
       setSuccesMessage(null)
     }, 5000) 
+    })
+    .catch(error => {
+      setErrorMessage(`${error.response.data.error}`)
+      setTimeout(() => { 
+        setErrorMessage(null)
+      }, 5000)
     })
   }
 
